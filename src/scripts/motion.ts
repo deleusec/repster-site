@@ -1,4 +1,4 @@
-// The training wall follows the scroll; the stairs play once when they come into view.
+// The training wall follows the scroll; the stairs play each time they come up from below.
 const root = document.documentElement;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 /** 0 when the element enters from below, 1 when it leaves at the top. */
@@ -7,30 +7,36 @@ const progress = (el: Element) => { const r = el.getBoundingClientRect(); return
 if (root.classList.contains('motion')) {
   const wall = document.querySelector<HTMLElement>('[data-wall]')!, weeks = [...wall.querySelectorAll('.week')];
   let lit = 0;
-  // the older half of what is visible is already lit; the rest follows, and stays
+  // the older half of what is visible is already lit; the rest follows the scroll, both ways
   const light = () => {
     const seen = Math.min(weeks.length, (wall.parentElement!.clientWidth / wall.clientWidth) * weeks.length);
     const from = weeks.length - seen * 0.62, upTo = from + (weeks.length - from) * clamp((progress(wall) - 0.22) / 0.33);
-    for (; lit < Math.round(upTo); lit++) weeks[lit].classList.add('on');
+    const goal = Math.round(upTo);
+    while (lit < goal) weeks[lit++].classList.add('on');
+    while (lit > goal) weeks[--lit].classList.remove('on');
   };
   addEventListener('scroll', light, { passive: true });
   addEventListener('resize', light);
   light();
 
-  // the stairs climb once, the figure climbs with them
+  // the stairs climb and the figure climbs with them; both reset once they are back below the screen
   const stairs = document.querySelector<HTMLElement>('[data-stairs]')!, figure = stairs.querySelector<HTMLElement>('[data-count]')!;
   const { from, to } = figure.dataset as Record<string, string>, format = new Intl.NumberFormat(root.lang, { minimumFractionDigits: 1 });
-  figure.textContent = format.format(+from);
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect(); stairs.classList.add('on');
+  let frame = 0;
+  const reset = () => { cancelAnimationFrame(frame); stairs.classList.remove('on'); figure.textContent = format.format(+from); };
+  const climb = () => {
+    stairs.classList.add('on');
     const start = performance.now();
     const count = (now: number) => {
       const k = clamp((now - start) / 1300), v = +from + (+to - +from) * (1 - (1 - k) ** 3);
       figure.textContent = format.format(Math.round(v * 2) / 2);
-      if (k < 1) requestAnimationFrame(count);
+      if (k < 1) frame = requestAnimationFrame(count);
     };
-    requestAnimationFrame(count);
-  }, { threshold: 0.45 });
-  io.observe(stairs);
+    frame = requestAnimationFrame(count);
+  };
+  reset();
+  new IntersectionObserver(([e]) => {
+    if (e.intersectionRatio >= 0.45) { if (!stairs.classList.contains('on')) climb(); }
+    else if (!e.isIntersecting && e.boundingClientRect.top > 0) reset();
+  }, { threshold: [0, 0.45] }).observe(stairs);
 }

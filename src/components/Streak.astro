@@ -43,7 +43,7 @@ const weeks = Array.from({ length: WEEKS }, (_, week) => {
   .year { flex: none; width: 1290px; margin-right: -8px; }
   @media (width >= 64rem) { .year { width: 2322px; margin-right: -14px; } }
   rect { fill: #fff; fill-opacity: 0.06; }
-  .done { fill: #f43f5e; fill-opacity: var(--o); }
+  .done { fill: #f43f5e; fill-opacity: var(--o); transition: fill 0.3s, fill-opacity 0.3s; }
   :global(.motion) .week:not(:global(.on)) .done { fill: #fff; fill-opacity: 0.06; }
   :global(.motion) .week:global(.on) .done { animation: light 0.7s calc(var(--d) * 45ms) backwards; }
   /* each session flares, then settles */
