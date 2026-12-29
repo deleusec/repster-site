@@ -5,15 +5,13 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const progress = (el: Element) => { const r = el.getBoundingClientRect(); return (innerHeight - r.top) / (innerHeight + r.height); };
 
 if (root.classList.contains('motion')) {
-  const wall = document.querySelector<HTMLElement>('[data-wall]')!, weeks = [...wall.querySelectorAll('.week')];
-  let lit = 0;
-  // the older half of what is visible is already lit; the rest follows the scroll, both ways
+  const wall = document.querySelector<HTMLElement>('[data-wall]')!, weeks = [...wall.querySelectorAll<SVGElement>('.week')];
+  const SOFT = 9; // weeks it takes to go from dark to fully lit, so the front has no hard edge
   const light = () => {
-    const seen = Math.min(weeks.length, (wall.parentElement!.clientWidth / wall.clientWidth) * weeks.length);
-    const from = weeks.length - seen * 0.62, upTo = from + (weeks.length - from) * clamp((progress(wall) - 0.22) / 0.33);
-    const goal = Math.round(upTo);
-    while (lit < goal) weeks[lit++].classList.add('on');
-    while (lit > goal) weeks[--lit].classList.remove('on');
+    // starts at the left edge of what is visible, ends with the whole wall lit
+    const seen = Math.min(weeks.length, (wall.parentElement!.clientWidth / wall.clientWidth) * weeks.length), first = weeks.length - seen;
+    const front = first + (seen + SOFT) * clamp((progress(wall) - 0.12) / 0.43);
+    weeks.forEach((week, i) => week.style.setProperty('--l', clamp((front - i) / SOFT).toFixed(3)));
   };
   addEventListener('scroll', light, { passive: true });
   addEventListener('resize', light);

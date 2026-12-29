@@ -28,7 +28,7 @@ const weeks = Array.from({ length: WEEKS }, (_, week) => {
       <svg viewBox="0 0 1451 191" class="block w-full overflow-visible">
         {weeks.map((days, w) => (
           <g class="week">
-            {days.map((opacity, d) => <rect class:list={[opacity && 'done']} style={opacity ? `--o:${opacity};--d:${d}` : undefined} x={w * STEP} y={d * STEP} width={CELL} height={CELL} rx="6" />)}
+            {days.map((opacity, d) => <rect class:list={[opacity && 'done']} style={opacity ? `--o:${opacity}` : undefined} x={w * STEP} y={d * STEP} width={CELL} height={CELL} rx="6" />)}
           </g>
         ))}
       </svg>
@@ -43,9 +43,6 @@ const weeks = Array.from({ length: WEEKS }, (_, week) => {
   .year { flex: none; width: 1290px; margin-right: -8px; }
   @media (width >= 64rem) { .year { width: 2322px; margin-right: -14px; } }
   rect { fill: #fff; fill-opacity: 0.06; }
-  .done { fill: #f43f5e; fill-opacity: var(--o); transition: fill 0.3s, fill-opacity 0.3s; }
-  :global(.motion) .week:not(:global(.on)) .done { fill: #fff; fill-opacity: 0.06; }
-  :global(.motion) .week:global(.on) .done { animation: light 0.7s calc(var(--d) * 45ms) backwards; }
-  /* each session flares, then settles */
-  @keyframes light { 0% { fill: #fff; fill-opacity: 0.06; } 35% { fill: #ffd5dc; fill-opacity: 1; } }
+  /* --l goes from 0 (dark) to 1 (lit) with the scroll; without the script everything is lit */
+  .done { fill: color-mix(in srgb, #f43f5e min(100%, var(--l, 1) * 500%), #fff); fill-opacity: calc(0.06 + (var(--o) - 0.06) * var(--l, 1)); transition: fill 0.25s, fill-opacity 0.25s; }
 </style>
