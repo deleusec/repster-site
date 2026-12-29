@@ -1,0 +1,29 @@
+---
+import Beat from './Beat.astro';
+import End from './End.astro';
+import Faq from './Faq.astro';
+import Footer from './Footer.astro';
+import Hero from './Hero.astro';
+import Progress from './Progress.astro';
+import Rest from './Rest.astro';
+import Streak from './Streak.astro';
+import Workouts from './Workouts.astro';
+import type { Copy } from '../i18n/fr';
+import Base from '../layouts/Base.astro';
+
+interface Props { t: Copy }
+const { t } = Astro.props;
+---
+<Base t={t}>
+  <Hero t={t} />
+  <main>
+    <Workouts t={t.workouts} />
+    <Beat t={t.beat} lang={t.lang} />
+    <Rest t={t.rest} />
+    <Progress t={t.progress} lang={t.lang} />
+    <Streak t={t.streak} />
+    <Faq t={t.faq} />
+    <End t={t} />
+  </main>
+  <Footer t={t} />
+</Base>

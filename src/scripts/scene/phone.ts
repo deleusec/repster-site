@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import screenUrl from '../../assets/images/screen-session.png?url';
 import { createGlass, roundedShape } from './glass';
 import { damp, easeOut, lerp, type CreateAct } from './types';
 
+const SCREENS = import.meta.glob<string>('../../assets/images/*/screen-session.png', { query: '?url', import: 'default' });
 const W = 0.954, H = 2, REST = { rx: -0.05, ry: 0.27 }, DURATION = 1.9;
 
 export const createPhone: CreateAct = async (renderer) => {
@@ -15,7 +15,7 @@ export const createPhone: CreateAct = async (renderer) => {
   const geometry = new THREE.ShapeGeometry(roundedShape(sw, sh, 0.115), 32);
   const { position, uv } = geometry.attributes;
   for (let i = 0; i < position.count; i++) uv.setXY(i, position.getX(i) / sw + 0.5, position.getY(i) / sh + 0.5);
-  const map = await new THREE.TextureLoader().loadAsync(screenUrl);
+  const map = await new THREE.TextureLoader().loadAsync(await SCREENS[`../../assets/images/${document.documentElement.lang}/screen-session.png`]());
   map.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const screen = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ map }));
   screen.position.z = 0.004;

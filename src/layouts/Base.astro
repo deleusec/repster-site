@@ -1,12 +1,14 @@
 ---
 import { Font } from 'astro:assets';
+import { LANGUAGES } from '../i18n';
 import type { Copy } from '../i18n/fr';
 import { APP_URL } from '../config';
 import '../styles/global.css';
 
 interface Props { t: Copy }
 const { t } = Astro.props;
-const url = new URL(Astro.url.pathname, Astro.site), share = new URL('/share.jpg', Astro.site);
+const at = (path: string) => new URL(path, Astro.site).href;
+const url = at(LANGUAGES.find((l) => l.t.lang === t.lang)!.path), share = at(`/share-${t.lang}.jpg`);
 ---
 <!doctype html>
 <html lang={t.lang}>
@@ -16,6 +18,8 @@ const url = new URL(Astro.url.pathname, Astro.site), share = new URL('/share.jpg
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
     <link rel="canonical" href={url} />
+    {LANGUAGES.map((l) => <link rel="alternate" hreflang={l.t.lang} href={at(l.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={at(LANGUAGES[0].path)} />
     <meta name="theme-color" content="#010101" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />

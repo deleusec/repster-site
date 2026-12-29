@@ -1,6 +1,36 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "lang",
+          "value": "fr"
+        }
+      ],
+      "destination": "/fr",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "fr.*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "lang"
+        }
+      ],
+      "destination": "/fr",
+      "permanent": false
+    },
+    {
       "source": "/:page(login|verify-email|forgot-password|update-password|change-password|onboarding|dashboard|templates|history|stats|settings|profile|contact|privacy|terms|delete-account|session)",
       "destination": "https://app.repster-app.com/:page",
       "permanent": false

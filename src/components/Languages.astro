@@ -1,0 +1,16 @@
+---
+import { LANGUAGES } from '../i18n';
+
+interface Props { lang: string; class?: string }
+const { lang, class: extra } = Astro.props;
+const others = LANGUAGES.filter(({ t }) => t.lang !== lang);
+---
+{others.map(({ t, path, name }) => (
+  <a href={path} hreflang={t.lang} lang={t.lang} aria-label={name} data-lang={t.lang} class:list={['flex h-11 items-center px-3 text-sm uppercase text-muted transition-colors hover:text-fg', extra]}>{t.lang}</a>
+))}
+<script>
+  // remembered so the visitor's choice wins over the browser's language
+  document.querySelectorAll<HTMLElement>('[data-lang]').forEach((a) => a.addEventListener('click', () => {
+    document.cookie = `lang=${a.dataset.lang}; path=/; max-age=31536000; samesite=lax`;
+  }));
+</script>

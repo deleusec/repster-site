@@ -12,7 +12,7 @@
   <a href="#la-3d">La 3D</a>
 </p>
 
-<img src="public/share.jpg" alt="Accueil du site : « Tu soulèves. Repster compte. », à côté d'un téléphone affichant une séance en cours" width="100%">
+<img src="public/share-fr.jpg" alt="Accueil du site : « Tu soulèves. Repster compte. », à côté d'un téléphone affichant une séance en cours" width="100%">
 
 | | | |
 |---|---|---|
@@ -42,7 +42,7 @@ npm run posters    # refait les images fixes de la 3D (Chrome requis)
 | Fichier | Contenu |
 |---|---|
 | `src/config.ts` | Adresse de l'app, liens des stores, contact |
-| `src/i18n/fr.ts` | Tous les textes |
+| `src/i18n/` | Tous les textes, un fichier par langue |
 | `src/components/` | Une section de la page par fichier |
 | `src/scripts/scene/` | Le téléphone, le disque et l'icône en 3D |
 

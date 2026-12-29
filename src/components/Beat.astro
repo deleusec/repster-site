@@ -1,11 +1,12 @@
 ---
+import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import current from '../assets/images/set-current.png';
-import done from '../assets/images/set-done.png';
 import type { Copy } from '../i18n/fr';
 
-interface Props { t: Copy['beat'] }
-const { t } = Astro.props;
+interface Props { t: Copy['beat']; lang: string }
+const { t, lang } = Astro.props;
+const sets = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*/set-*.png', { eager: true });
+const [done, current] = ['done', 'current'].map((n) => sets[`../assets/images/${lang}/set-${n}.png`].default);
 ---
 <section class="px-3 py-8 lg:px-0 lg:py-15">
   <div class="card edge-lit rounded-[32px] px-4 pt-9 pb-6 lg:wrap lg:grid lg:grid-cols-[480fr_520fr] lg:items-center lg:gap-16 lg:rounded-[40px] lg:p-16">
