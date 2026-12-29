@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-manrope);
+  --color-ground: #010101;
+  --color-fg: #fafafa;
+  --color-muted: #a3a3a3;
+  --color-surface: rgb(255 255 255 / 0.05);
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-rose: #f43f5e;
+  --color-gain: #34d399;
+}
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-fg); -webkit-text-size-adjust: 100%; }
+  body { font-weight: 500; line-height: 1.5; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  [data-scene] { position: relative; }
+  :focus-visible { outline: 2px solid var(--color-rose); outline-offset: 4px; }
+}
+
+@utility wrap { width: min(1200px, 100% - 2 * clamp(24px, 6vw, 96px)); margin-inline: auto; }
+@utility display { font-weight: 700; font-size: clamp(42px, 11.8vw, 46px); line-height: 1.04; letter-spacing: -0.04em;
+  @media (width >= 64rem) { font-size: clamp(60px, 6.1vw, 88px); line-height: 1; } }
+@utility heading { font-weight: 700; font-size: clamp(31px, 8.7vw, 34px); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance;
+  @media (width >= 64rem) { font-size: clamp(44px, 3.9vw, 56px); line-height: 1.08; letter-spacing: -0.035em; } }
+@utility lead { font-size: 17px; line-height: 1.55; letter-spacing: -0.005em; color: var(--color-muted); text-wrap: pretty;
+  @media (width >= 64rem) { font-size: 20px; line-height: 1.5; letter-spacing: -0.01em; } }
+
+/* A surface lit from above, like the app's cards. */
+@utility edge-lit { position: relative;
+  &::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.04)); mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box; } }
+
+/* 3D stages: the poster shows first, the canvas fades in over it once it is drawn. */
+[data-scene] :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-scene] canvas { opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+[data-scene][data-live] canvas { opacity: 1; }
+/* These two are drawn without a background: the poster's black has to vanish too, and the poster with it. */
+[data-scene]:is([data-scene='plate'], [data-scene='icon']) img { mix-blend-mode: screen; transition: opacity 0.35s; }
+[data-scene]:is([data-scene='plate'], [data-scene='icon'])[data-live] img { opacity: 0; }
+
+/* The phone is on screen from the start: hold its poster back a moment so the entrance is not spoiled.
+   If the 3D is late or fails, the poster appears by itself. */
+.gl [data-scene='phone'] img { animation: poster 0.4s 1.6s both; }
+@keyframes poster { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

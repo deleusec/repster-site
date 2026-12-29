@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Copy } from '../i18n/fr';
+
+interface Props { t: Copy['workouts'] }
+const { t } = Astro.props;
+const emojis = import.meta.glob<{ default: ImageMetadata }>('../assets/images/emoji-*.png', { eager: true });
+---
+<section class="pt-12 pb-16 lg:pt-28 lg:pb-32">
+  <div class="wrap lg:flex lg:items-end lg:justify-between">
+    <h2 class="heading">{t.title.map((l) => <span class="block">{l}</span>)}</h2>
+    <p class="lead mt-3.5 lg:mt-0 lg:max-w-[330px]">{t.text}</p>
+  </div>
+  <div tabindex="0" role="region" aria-label={t.region} class="row -mb-10 mt-[-4px] overflow-x-auto py-10 lg:mt-10">
+  <ul data-deck class="flex w-max gap-3 lg:gap-5">
+    {t.items.map((w, i) => (
+      <li class="edge-lit flex h-[380px] w-60 flex-none flex-col justify-between rounded-[28px] p-6 lg:h-[500px] lg:w-[286px] lg:rounded-[36px] lg:p-8 lg:pb-9" style={`--i:${i};background:radial-gradient(115% 70% at 60% 32%, ${w.color}42, transparent), linear-gradient(var(--color-surface) 0 0), var(--color-ground)`}>
+        <Image src={emojis[`../assets/images/emoji-${w.emoji}.png`].default} alt="" width={360} quality={85} class="-ml-2 size-32 lg:size-[180px]" />
+        <div>
+          <h3 class="text-[22px] font-semibold tracking-[-0.015em] lg:text-[34px] lg:leading-[1.1] lg:font-bold lg:tracking-[-0.03em]">{w.name}</h3>
+          <p class="mt-2 text-sm text-muted lg:mt-3 lg:text-[17px] lg:leading-[1.55]">{w.exercises.map((e) => <span class="block">{e}</span>)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  </div>
+</section>
+<style>
+  /* starts on the page margin, runs off the right edge */
+  .row { --m: max(clamp(24px, 6vw, 96px), (100vw - 1200px) / 2); padding-inline: var(--m); scrollbar-width: none; }
+
+  /* The cards overlap as they enter and open with the scroll (--k goes from 0 to 1), with no timing of their own. */
+  li { z-index: calc(9 - var(--i)); }
+  :global(.motion) li { --shut: calc((1 - var(--k, 1)) * var(--i)); transform: translateX(calc(var(--shut) * -58%)) rotate(calc(var(--shut) * 1.4deg)); transform-origin: 50% 100%; will-change: transform; }
+</style>

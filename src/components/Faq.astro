@@ -1,0 +1,17 @@
+---
+import type { Copy } from '../i18n/fr';
+
+interface Props { t: Copy['faq'] }
+const { t } = Astro.props;
+---
+<section class="wrap py-12 lg:grid lg:grid-cols-[1fr_700px] lg:gap-16 lg:py-22 max-xl:lg:grid-cols-[1fr_1.6fr]">
+  <h2 class="heading lg:max-w-[320px]">{t.title}</h2>
+  <dl class="mt-7 lg:mt-0">
+    {t.items.map(([question, answer]) => (
+      <div class="border-t border-line py-6">
+        <dt class="text-[22px] leading-[1.35] font-semibold tracking-[-0.015em]">{question}</dt>
+        <dd class="mt-2 max-w-[620px] text-[17px] leading-[1.55] text-pretty text-muted">{answer}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

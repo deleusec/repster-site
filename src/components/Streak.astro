@@ -1,0 +1,51 @@
+---
+import type { Copy } from '../i18n/fr';
+
+interface Props { t: Copy['streak'] }
+const { t } = Astro.props;
+
+// An example year: training gets steadier month after month.
+const WEEKS = 52, CELL = 23, STEP = 28;
+let seed = 11;
+const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const weeks = Array.from({ length: WEEKS }, (_, week) => {
+  const year = week / (WEEKS - 1);
+  return Array.from({ length: 7 }, (_, day) => {
+    const r = random();
+    const trained = day === 0 || day === 2 || day === 4 ? r < 0.45 + year * 0.55 : day === 5 ? r < year * 0.75 : r < year * 0.12;
+    return trained ? (0.45 + 0.55 * year).toFixed(2) : null;
+  });
+});
+---
+<section class="py-12 lg:py-22">
+  <div class="wrap lg:text-center">
+    <h2 class="heading">{t.title}</h2>
+    <p class="lead mt-3.5 lg:mt-5">{t.text}</p>
+  </div>
+  <!-- the most recent weeks sit on the right edge; older ones run off the left -->
+  <div class="fade mt-10 flex justify-end overflow-clip lg:mt-20" aria-hidden="true">
+    <div class="year" data-wall>
+      <svg viewBox="0 0 1451 191" class="block w-full overflow-visible">
+        {weeks.map((days, w) => (
+          <g class="week">
+            {days.map((opacity, d) => <rect class:list={[opacity && 'done']} style={opacity ? `--o:${opacity};--d:${d}` : undefined} x={w * STEP} y={d * STEP} width={CELL} height={CELL} rx="6" />)}
+          </g>
+        ))}
+      </svg>
+      <div class="relative mt-4 h-6 text-sm text-muted lg:mt-7 lg:text-[17px]">
+        {t.months.map((m, i) => <span class="absolute" style={`left:${((i / 12) * 100).toFixed(2)}%`}>{m}</span>)}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .fade { mask-image: linear-gradient(90deg, transparent, #000 90px); }
+  .year { flex: none; width: 1290px; margin-right: -8px; }
+  @media (width >= 64rem) { .year { width: 2322px; margin-right: -14px; } }
+  rect { fill: #fff; fill-opacity: 0.06; }
+  .done { fill: #f43f5e; fill-opacity: var(--o); }
+  :global(.motion) .week:not(:global(.on)) .done { fill: #fff; fill-opacity: 0.06; }
+  :global(.motion) .week:global(.on) .done { animation: light 0.7s calc(var(--d) * 45ms) backwards; }
+  /* each session flares, then settles */
+  @keyframes light { 0% { fill: #fff; fill-opacity: 0.06; } 35% { fill: #ffd5dc; fill-opacity: 1; } }
+</style>

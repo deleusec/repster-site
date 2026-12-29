@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import current from '../assets/images/set-current.png';
+import done from '../assets/images/set-done.png';
+import type { Copy } from '../i18n/fr';
+
+interface Props { t: Copy['beat'] }
+const { t } = Astro.props;
+---
+<section class="px-3 py-8 lg:px-0 lg:py-15">
+  <div class="card edge-lit rounded-[32px] px-4 pt-9 pb-6 lg:wrap lg:grid lg:grid-cols-[480fr_520fr] lg:items-center lg:gap-16 lg:rounded-[40px] lg:p-16">
+    <div class="px-2 lg:px-0">
+      <h2 class="heading">{t.title.map((l) => <span class="block">{l}</span>)}</h2>
+      <p class="lead mt-3.5 max-w-[440px] lg:mt-5">{t.text}</p>
+      <dl class="mt-7 lg:mt-10">
+        {[t.last, t.today].map(([label, value], i) => (
+          <div class="flex items-center justify-between border-t border-line py-4 lg:py-5">
+            <dt class:list={['text-[17px] lg:text-xl', !i && 'text-muted']}>{label}</dt>
+            <dd class:list={['text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[clamp(38px,3.6vw,52px)]', i ? 'text-gain' : 'text-muted']}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="mt-8 grid gap-3 lg:mt-0 lg:gap-5">
+      <Image src={done} alt={t.done} widths={[537, 1074]} sizes="(width >= 64rem) 520px, 94vw" quality={85} class="shot" />
+      <Image src={current} alt={t.current} widths={[537, 1074]} sizes="(width >= 64rem) 520px, 94vw" quality={85} class="shot" />
+    </div>
+  </div>
+</section>
+<style>
+  .card { background: radial-gradient(90% 90% at 50% 100%, rgb(244 63 94 / 0.24), transparent), var(--color-surface); }
+  @media (width >= 64rem) { .card { background: radial-gradient(60% 100% at 100% 45%, rgb(244 63 94 / 0.28), transparent), var(--color-surface); } }
+  .shot { width: 100%; height: auto; border-radius: 4.4% / 13%; box-shadow: 0 20px 40px rgb(0 0 0 / 0.45); }
+  .shot + .shot { border-radius: 4.4% / 11%; }
+</style>

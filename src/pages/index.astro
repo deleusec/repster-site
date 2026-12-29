@@ -1,0 +1,26 @@
+---
+import Beat from '../components/Beat.astro';
+import End from '../components/End.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Progress from '../components/Progress.astro';
+import Rest from '../components/Rest.astro';
+import Streak from '../components/Streak.astro';
+import Workouts from '../components/Workouts.astro';
+import { fr as t } from '../i18n/fr';
+import Base from '../layouts/Base.astro';
+---
+<Base t={t}>
+  <Hero t={t} />
+  <main>
+    <Workouts t={t.workouts} />
+    <Beat t={t.beat} />
+    <Rest t={t.rest} />
+    <Progress t={t.progress} lang={t.lang} />
+    <Streak t={t.streak} />
+    <Faq t={t.faq} />
+    <End t={t} />
+  </main>
+  <Footer t={t} />
+</Base>

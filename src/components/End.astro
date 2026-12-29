@@ -1,0 +1,23 @@
+---
+import { Picture } from 'astro:assets';
+import icon from '../assets/images/icon.jpg';
+import type { Copy } from '../i18n/fr';
+import Stores from './Stores.astro';
+
+interface Props { t: Copy }
+const { t } = Astro.props;
+---
+<section class="end relative overflow-clip pt-6 pb-20 text-center lg:pt-0 lg:pb-36">
+  <div data-scene="icon" class="mx-auto aspect-[5/4] w-[min(128vw,500px)] max-sm:ml-[calc(50%-min(64vw,250px))] lg:w-[800px]">
+    <Picture src={icon} alt="" formats={['avif', 'webp']} widths={[500, 1000, 1600]} sizes="(width >= 64rem) 800px, 500px" quality={65} />
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="wrap relative -mt-12 lg:-mt-14">
+    <h2 class="heading">{t.end.title[0]} <span class="max-lg:block">{t.end.title[1]}</span></h2>
+    <Stores t={t} class="mt-6 justify-center lg:mt-8" />
+  </div>
+</section>
+<style>
+  /* closest-side: the glow dies out before the box ends, so no edge shows */
+  .end [data-scene] { background: radial-gradient(circle closest-side, rgb(244 63 94 / 0.2), rgb(244 63 94 / 0.09) 45%, rgb(244 63 94 / 0.025) 75%, transparent); }
+</style>

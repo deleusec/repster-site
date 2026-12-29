@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import tall from '../assets/images/phone-tall.jpg';
+import wide from '../assets/images/phone-wide.jpg';
+import { APP_URL } from '../config';
+import type { Copy } from '../i18n/fr';
+import Logo from './Logo.astro';
+import Stores from './Stores.astro';
+
+interface Props { t: Copy }
+const { t } = Astro.props;
+const [wideSet, tallSet] = await Promise.all([
+  getImage({ src: wide, format: 'avif', quality: 60, widths: [1024, 1440, 2160, 2880] }),
+  getImage({ src: tall, format: 'avif', quality: 60, widths: [390, 780, 1170] }),
+]);
+---
+<header class="relative mx-auto max-w-[1440px] overflow-clip lg:aspect-[16/10]">
+  <nav class="wrap relative z-10 flex items-center justify-between pt-4 lg:pt-6">
+    <Logo />
+    <a href={APP_URL} class="edge-lit flex h-11 items-center rounded-[14px] bg-surface px-5 text-sm transition-colors hover:bg-white/10">
+      <span class="lg:hidden">{t.webAppShort}</span><span class="hidden lg:inline">{t.webApp}</span>
+    </a>
+  </nav>
+  <div class="wrap relative z-10 pt-9 lg:absolute lg:inset-x-0 lg:top-[30%] lg:pt-0">
+    <h1 class="display">{t.hero.title.map((l) => <span class="block">{l}</span>)}</h1>
+    <p class="lead mt-5 max-w-[440px] lg:mt-6">{t.hero.text}</p>
+    <Stores t={t} class="mt-5 lg:mt-6" />
+  </div>
+  <div data-scene="phone" class="mx-auto -mt-6 aspect-[390/550] w-full max-w-[480px] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:max-w-none">
+    <picture>
+      <source media="(width >= 64rem)" srcset={wideSet.srcSet.attribute} sizes="min(100vw, 1440px)" type="image/avif" />
+      <source srcset={tallSet.srcSet.attribute} sizes="min(100vw, 480px)" type="image/avif" />
+      <img src={wideSet.src} alt={t.hero.image} width="2880" height="1800" fetchpriority="high" />
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="absolute inset-x-0 bottom-0 h-[11%] bg-linear-to-t from-ground to-transparent"></div>
+  </div>
+</header>

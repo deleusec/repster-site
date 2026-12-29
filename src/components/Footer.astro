@@ -1,0 +1,15 @@
+---
+import { APP_URL, CONTACT } from '../config';
+import type { Copy } from '../i18n/fr';
+import Logo from './Logo.astro';
+
+interface Props { t: Copy }
+const { t } = Astro.props;
+const links = [[t.webAppShort, APP_URL], [t.footer.privacy, `${APP_URL}/privacy`], [t.footer.terms, `${APP_URL}/terms`], [t.footer.contact, CONTACT]];
+---
+<footer class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-7 text-sm text-muted">
+  <div class="flex items-center gap-4"><span class="text-fg"><Logo /></span>{t.footer.by}</div>
+  <ul class="flex flex-wrap gap-x-3.5 sm:gap-x-5 lg:gap-x-7">
+    {links.map(([label, href]) => <li><a href={href} class="block py-2.5 transition-colors hover:text-fg">{label}</a></li>)}
+  </ul>
+</footer>
