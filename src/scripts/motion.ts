@@ -1,4 +1,4 @@
-// The workouts and the training wall follow the scroll; the stairs play once when they come into view.
+// The training wall follows the scroll; the stairs play once when they come into view.
 const root = document.documentElement;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 /** 0 when the element enters from below, 1 when it leaves at the top. */
@@ -6,7 +6,6 @@ const progress = (el: Element) => { const r = el.getBoundingClientRect(); return
 
 if (root.classList.contains('motion')) {
   const wall = document.querySelector<HTMLElement>('[data-wall]')!, weeks = [...wall.querySelectorAll('.week')];
-  const deck = document.querySelector<HTMLElement>('[data-deck]')!;
   let lit = 0;
   // the older half of what is visible is already lit; the rest follows, and stays
   const light = () => {
@@ -14,15 +13,9 @@ if (root.classList.contains('motion')) {
     const from = weeks.length - seen * 0.62, upTo = from + (weeks.length - from) * clamp((progress(wall) - 0.22) / 0.33);
     for (; lit < Math.round(upTo); lit++) weeks[lit].classList.add('on');
   };
-  // shut when the row reaches the bottom of the screen, fully open once it is halfway up
-  const open = () => {
-    const k = clamp((1 - deck.getBoundingClientRect().top / innerHeight) / 0.5);
-    deck.style.setProperty('--k', (1 - (1 - k) ** 2).toFixed(4));
-  };
-  const follow = () => { open(); light(); };
-  addEventListener('scroll', follow, { passive: true });
-  addEventListener('resize', follow);
-  follow();
+  addEventListener('scroll', light, { passive: true });
+  addEventListener('resize', light);
+  light();
 
   // the stairs climb once, the figure climbs with them
   const stairs = document.querySelector<HTMLElement>('[data-stairs]')!, figure = stairs.querySelector<HTMLElement>('[data-count]')!;
