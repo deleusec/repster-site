@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import type { Copy } from '../i18n/fr';
+import { APP_URL } from '../config';
 import '../styles/global.css';
 
 interface Props { t: Copy }
@@ -29,7 +30,9 @@ const url = new URL(Astro.url.pathname, Astro.site), share = new URL('/share.jpg
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-manrope" preload={[{ weight: 700 }, { weight: 500 }]} />
-    <script is:inline>
+    <script is:inline define:vars={{ app: APP_URL }}>
+      // The app used to live here: send its home-screen icons and its e-mail links to the new address.
+      if (navigator.standalone || matchMedia('(display-mode: standalone)').matches || /[?#&](code|access_token|token_hash|error_description)=/.test(location.search + location.hash)) location.replace(app + '/' + location.search + location.hash);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion', ...('WebGL2RenderingContext' in window ? ['gl'] : []));
     </script>
   </head>

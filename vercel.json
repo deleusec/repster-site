@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:page(login|verify-email|forgot-password|update-password|change-password|onboarding|dashboard|templates|history|stats|settings|profile|contact|privacy|terms|delete-account|session)/:rest*",
+      "destination": "https://app.repster-app.com/:page/:rest*",
+      "permanent": false
+    }
+  ]
+}
