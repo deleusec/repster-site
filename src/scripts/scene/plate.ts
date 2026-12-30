@@ -49,7 +49,10 @@ function ring(left: { value: number }) {
   const glow = new THREE.Mesh(
     new THREE.PlaneGeometry(0.9, 0.9),
     new THREE.ShaderMaterial({
-      uniforms: { left }, vertexShader, transparent: true, depthTest: false, depthWrite: false,
+      uniforms: { left }, transparent: true, depthWrite: false,
+      // tested a little in front of the plate: the glow spreads over its rim but stays behind the bar
+      vertexShader: `varying vec2 p;void main(){p=position.xy;vec4 q=modelViewMatrix*vec4(position,1.),f=projectionMatrix*(q+vec4(0.,0.,.05,0.));
+        gl_Position=projectionMatrix*q;gl_Position.z=f.z/f.w*gl_Position.w;}`,
       // adds light without adding opacity, so the glow falls on the page itself
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
       fragmentShader: `${common}
