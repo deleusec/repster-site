@@ -12,13 +12,13 @@ export const en: Copy = {
   workouts: {
     title: ['Your workout is ready', 'before you are.'],
     text: 'Set it up once. After that, start\u00a0it\u00a0with\u00a0a\u00a0tap.',
-    region: 'Sample workouts',
+    region: 'Sample program',
     items: [
-      { name: 'Push', emoji: 'push', color: '#F5853F', exercises: ['Bench press', 'Incline dumbbell press', 'Dips', 'Lateral raises'] },
-      { name: 'Pull', emoji: 'pull', color: '#F8BD61', exercises: ['Pull-ups', 'Barbell row', 'Seated cable row', 'Dumbbell curl'] },
-      { name: 'Legs', emoji: 'legs', color: '#44E480', exercises: ['Squat', 'Romanian deadlift', 'Leg press', 'Leg curl'] },
-      { name: 'Upper', emoji: 'upper', color: '#46A2F0', exercises: ['Overhead press', 'Weighted pull-ups', 'Dips', 'Row'] },
-      { name: 'Core', emoji: 'core', color: '#EF6F48', exercises: ['Plank', 'Leg raises', 'Pallof press'] },
+      { name: 'Push', emoji: 'push', color: '#F5853F' },
+      { name: 'Pull', emoji: 'pull', color: '#F8BD61' },
+      { name: 'Legs', emoji: 'legs', color: '#44E480' },
+      { name: 'Upper', emoji: 'upper', color: '#46A2F0' },
+      { name: 'Core', emoji: 'core', color: '#EF6F48' },
     ],
   },
   beat: {

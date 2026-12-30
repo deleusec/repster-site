@@ -1,10 +1,21 @@
-// The training wall follows the scroll; the stairs play each time they come up from below.
+// The workouts and the training wall follow the scroll; the stairs play each time they come up from below.
 const root = document.documentElement;
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
 /** 0 when the element enters from below, 1 when it leaves at the top. */
 const progress = (el: Element) => { const r = el.getBoundingClientRect(); return (innerHeight - r.top) / (innerHeight + r.height); };
 
 if (root.classList.contains('motion')) {
+  // the highlight goes down the list, staying a moment on each workout
+  const list = document.querySelector<HTMLElement>('[data-workouts]')!, rows = [...list.children] as HTMLElement[];
+  const pick = () => {
+    const at = clamp((progress(list) - 0.3) / 0.4) * (rows.length - 1), i = Math.floor(at), k = clamp((at - i - 0.25) / 0.5);
+    const now = i + k * k * (3 - 2 * k);
+    rows.forEach((row, n) => row.style.setProperty('--o', Math.max(0, 1 - Math.abs(now - n)).toFixed(3)));
+  };
+  addEventListener('scroll', pick, { passive: true });
+  addEventListener('resize', pick);
+  pick();
+
   const wall = document.querySelector<HTMLElement>('[data-wall]')!, weeks = [...wall.querySelectorAll<SVGElement>('.week')];
   const SOFT = 9; // weeks it takes to go from dark to fully lit, so the front has no hard edge
   const light = () => {

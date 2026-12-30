@@ -10,13 +10,13 @@ export const fr = {
   workouts: {
     title: ['Ta séance est prête', 'avant que tu arrives.'],
     text: 'Tu la prépares une fois. Ensuite, tu\u00a0la\u00a0lances d’un\u00a0geste.',
-    region: 'Exemples de séances',
+    region: 'Exemple de programme',
     items: [
-      { name: 'Push', emoji: 'push', color: '#F5853F', exercises: ['Développé couché', 'Développé incliné haltères', 'Dips', 'Élévations latérales'] },
-      { name: 'Pull', emoji: 'pull', color: '#F8BD61', exercises: ['Tractions', 'Rowing barre', 'Tirage horizontal', 'Curl haltères'] },
-      { name: 'Legs', emoji: 'legs', color: '#44E480', exercises: ['Squat', 'Soulevé de terre roumain', 'Presse', 'Leg curl'] },
-      { name: 'Upper', emoji: 'upper', color: '#46A2F0', exercises: ['Développé militaire', 'Tractions lestées', 'Dips', 'Rowing'] },
-      { name: 'Core', emoji: 'core', color: '#EF6F48', exercises: ['Planche', 'Relevés de jambes', 'Pallof press'] },
+      { name: 'Push', emoji: 'push', color: '#F5853F' },
+      { name: 'Pull', emoji: 'pull', color: '#F8BD61' },
+      { name: 'Legs', emoji: 'legs', color: '#44E480' },
+      { name: 'Upper', emoji: 'upper', color: '#46A2F0' },
+      { name: 'Core', emoji: 'core', color: '#EF6F48' },
     ],
   },
   beat: {

@@ -7,26 +7,40 @@ interface Props { t: Copy['workouts'] }
 const { t } = Astro.props;
 const emojis = import.meta.glob<{ default: ImageMetadata }>('../assets/images/emoji-*.png', { eager: true });
 ---
-<section class="pt-12 pb-16 lg:pt-28 lg:pb-32">
-  <div class="wrap lg:flex lg:items-end lg:justify-between">
-    <h2 class="heading">{t.title.map((l) => <span class="block">{l}</span>)}</h2>
-    <p class="lead mt-3.5 lg:mt-0 lg:max-w-[330px]">{t.text}</p>
-  </div>
-  <div tabindex="0" role="region" aria-label={t.region} class="row mt-9 overflow-x-auto lg:mt-20">
-  <ul class="flex w-max gap-3 lg:gap-5">
-    {t.items.map((w) => (
-      <li class="edge-lit flex h-[380px] w-60 flex-none flex-col justify-between rounded-[28px] p-6 lg:h-[500px] lg:w-[286px] lg:rounded-[36px] lg:p-8 lg:pb-9" style={`background:radial-gradient(115% 70% at 60% 32%, ${w.color}42, transparent), linear-gradient(var(--color-surface) 0 0), var(--color-ground)`}>
-        <Image src={emojis[`../assets/images/emoji-${w.emoji}.png`].default} alt="" width={360} quality={85} class="-ml-2 size-32 lg:size-[180px]" />
-        <div>
-          <h3 class="text-[22px] font-semibold tracking-[-0.015em] lg:text-[34px] lg:leading-[1.1] lg:font-bold lg:tracking-[-0.03em]">{w.name}</h3>
-          <p class="mt-2 text-sm text-muted lg:mt-3 lg:text-[17px] lg:leading-[1.55]">{w.exercises.map((e) => <span class="block">{e}</span>)}</p>
-        </div>
-      </li>
-    ))}
-  </ul>
+<section class="overflow-clip pt-12 pb-16 lg:py-32">
+  <div class="wrap lg:grid lg:grid-cols-2 lg:items-center lg:gap-10">
+    <div class="lg:order-1">
+      <h2 class="heading">{t.title.map((l) => <span class="block">{l}</span>)}</h2>
+      <p class="lead mt-3.5 max-w-[330px] lg:mt-6">{t.text}</p>
+    </div>
+    <div class="view mt-9 lg:mt-0">
+      <ul data-workouts class="rows" aria-label={t.region}>
+        {t.items.map((w, i) => (
+          <li class="row edge-lit" style={`--o:${i ? 0 : 1};--tint:${w.color}`}>
+            <span class="tile"><Image src={emojis[`../assets/images/emoji-${w.emoji}.png`].default} alt="" width={160} quality={88} /></span>
+            <span class="flex-1 text-2xl font-bold tracking-[-0.03em] lg:text-[36px]">{w.name}</span>
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z" /></svg></span>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 <style>
-  /* starts on the page margin, runs off the right edge */
-  .row { --m: max(clamp(24px, 6vw, 96px), (100vw - 1200px) / 2); padding-inline: var(--m); scrollbar-width: none; }
+  /* The app's program screen, enlarged. --o goes from 0 to 1 on the workout being picked, and follows the scroll. */
+  .view { perspective: 1500px; }
+  .rows { display: grid; gap: 12px; }
+  .row { display: flex; align-items: center; gap: 16px; height: 84px; padding-inline: 14px 18px; border-radius: 26px; opacity: calc(0.72 + 0.28 * var(--o)); transform: translateZ(calc(var(--o) * 60px));
+    background: radial-gradient(80% 160% at 0 50%, color-mix(in srgb, var(--tint) calc(8% + 26% * var(--o)), transparent), transparent), #0e0e0f; }
+  .tile { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: color-mix(in srgb, var(--tint) 22%, transparent); }
+  .tile img { width: 68%; height: auto; }
+  .play { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: color-mix(in srgb, #fff calc(100% * var(--o)), var(--color-rose)); background: color-mix(in srgb, #be123c calc(18% + 82% * var(--o)), transparent); }
+  .play svg { width: 22px; }
+  @media (width >= 64rem) {
+    .rows { gap: 16px; transform: rotateX(5deg) rotateY(19deg) rotateZ(-1.5deg); transform-style: preserve-3d; }
+    .row { height: 116px; gap: 26px; padding-inline: 20px 28px; border-radius: 34px; }
+    .tile { width: 80px; height: 80px; border-radius: 24px; }
+    .play { width: 64px; height: 64px; }
+    .play svg { width: 28px; }
+  }
 </style>
