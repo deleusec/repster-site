@@ -13,7 +13,7 @@ const emojis = import.meta.glob<{ default: ImageMetadata }>('../assets/images/em
       <h2 class="heading">{t.title.map((l) => <span class="block">{l}</span>)}</h2>
       <p class="lead mt-3.5 max-w-[330px] lg:mt-6">{t.text}</p>
     </div>
-    <div class="view mt-9 lg:mt-0">
+    <div class="view mt-9 sm:mt-16 lg:mt-0">
       <ul data-workouts class="rows" aria-label={t.region}>
         {t.items.map((w, i) => (
           <li class="row edge-lit" style={`--o:${i ? 0 : 1};--tint:${w.color}`}>
@@ -28,16 +28,17 @@ const emojis = import.meta.glob<{ default: ImageMetadata }>('../assets/images/em
 </section>
 <style>
   /* The app's program screen, enlarged. --o goes from 0 to 1 on the workout being picked, and follows the scroll. */
-  .view { perspective: 1500px; }
-  .rows { display: grid; gap: 12px; }
-  .row { display: flex; align-items: center; gap: 16px; height: 84px; padding-inline: 14px 18px; border-radius: 26px; opacity: calc(0.72 + 0.28 * var(--o)); transform: translateZ(calc(var(--o) * 60px));
+  .view { perspective: 900px; }
+  .rows { display: grid; gap: 12px; transform: rotateX(4deg) rotateY(15deg) rotateZ(-1.5deg); transform-style: preserve-3d; }
+  .row { display: flex; align-items: center; gap: 16px; height: 84px; padding-inline: 14px 18px; border-radius: 26px; opacity: calc(0.72 + 0.28 * var(--o)); transform: translateZ(calc(var(--o) * var(--lift, 36px)));
     background: radial-gradient(80% 160% at 0 50%, color-mix(in srgb, var(--tint) calc(8% + 26% * var(--o)), transparent), transparent), #0e0e0f; }
   .tile { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: color-mix(in srgb, var(--tint) 22%, transparent); }
   .tile img { width: 68%; height: auto; }
   .play { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: color-mix(in srgb, #fff calc(100% * var(--o)), var(--color-rose)); background: color-mix(in srgb, #be123c calc(18% + 82% * var(--o)), transparent); }
   .play svg { width: 22px; }
   @media (width >= 64rem) {
-    .rows { gap: 16px; transform: rotateX(5deg) rotateY(19deg) rotateZ(-1.5deg); transform-style: preserve-3d; }
+    .view { perspective: 1500px; }
+    .rows { --lift: 60px; gap: 16px; transform: rotateX(5deg) rotateY(19deg) rotateZ(-1.5deg); }
     .row { height: 116px; gap: 26px; padding-inline: 20px 28px; border-radius: 34px; }
     .tile { width: 80px; height: 80px; border-radius: 24px; }
     .play { width: 64px; height: 64px; }

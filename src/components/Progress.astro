@@ -8,15 +8,15 @@ const format = (v: number, digits = 0) => new Intl.NumberFormat(lang, { minimumF
 // the first step keeps some height so the stairs read as a level, not as zero
 const height = (v: number) => 22 + ((v - first) / (last - first)) * 78;
 ---
-<section class="px-3 py-8 lg:px-[max(24px,(100vw-1320px)/2)] lg:py-15">
-  <div class="relative flex flex-col overflow-clip rounded-[32px] bg-linear-to-b from-[#be123c] to-[#7d0f2e] pt-9 lg:block lg:h-[780px] lg:rounded-[48px] lg:pt-20">
-    <div class="px-6 lg:px-20">
+<section class="py-8 sm:px-3 lg:px-[max(24px,(100vw-1320px)/2)] lg:py-15">
+  <div class="relative flex flex-col overflow-clip rounded-[40px] bg-linear-to-b from-[#be123c] to-[#7d0f2e] pt-9 lg:block lg:h-[780px] lg:rounded-[48px] lg:pt-20">
+    <div class="px-[clamp(24px,6vw,96px)] lg:px-20">
       <h2 class="heading max-w-[520px]">{t.title}</h2>
       <p class="lead mt-3.5 max-w-[440px] text-white/86! lg:mt-5">{t.text}</p>
     </div>
-    <div data-stairs role="img" aria-label={t.chart} class="stairs mt-10 h-[400px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[660px]">
+    <div data-stairs role="img" aria-label={t.chart} class="stairs mt-12 h-[460px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[660px]">
       <p class="figure" aria-hidden="true">
-        <span class="block text-[60px] leading-none font-extrabold tracking-[-0.05em] lg:text-[112px]"><span data-count data-from={first} data-to={last}>{format(last, 1)}</span> kg</span>
+        <span class="block text-[clamp(60px,19vw,84px)] leading-none font-extrabold tracking-[-0.05em] lg:text-[112px]"><span data-count data-from={first} data-to={last}>{format(last, 1)}</span> kg</span>
         <span class="mt-1.5 block text-[15px] text-white/86 lg:mt-3 lg:text-xl">{t.record}</span>
       </p>
       <div class="steps" aria-hidden="true">

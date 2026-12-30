@@ -53,7 +53,8 @@ function ring(left: { value: number }) {
       // adds light without adding opacity, so the glow falls on the page itself
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
       fragmentShader: `${common}
-        float band(float d,float h,float s){return .5*(tanh(.85*(h+d)/s)+tanh(.85*(h-d)/s))*(.5+.5*tanh(.85*along()*.197/s));}
+        float soft(float x){return tanh(clamp(.85*x,-9.,9.));} // tanh overflows on large values and leaves a hole in the glow
+        float band(float d,float h,float s){return .5*(soft((h+d)/s)+soft((h-d)/s))*(.5+.5*soft(along()*.197/s));}
         void main(){float d=abs(length(p)-.197),g=.5*band(d,.0094,.0044)+.5*band(d,.0158,.0144)+.34*band(d,.032,.0375);
         g*=smoothstep(0.,.03,left)*smoothstep(.33,.24,length(p));gl_FragColor=vec4(rose*g,0.);}`,
     }),

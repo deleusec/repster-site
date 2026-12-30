@@ -18,10 +18,10 @@ const [wideSet, tallSet] = await Promise.all([
       <p class="lead mt-3.5 lg:mt-6">{t.text}</p>
     </div>
   </div>
-  <div data-scene="plate" class="mx-auto -mt-3 aspect-square w-full max-w-[600px] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:max-w-none">
+  <div data-scene="plate" class="-mt-8 ml-[calc(50%-min(62vw,300px))] aspect-square w-[min(124vw,600px)] lg:absolute lg:inset-0 lg:mt-0 lg:ml-0 lg:aspect-auto lg:w-full">
     <picture>
       <source media="(width >= 64rem)" srcset={wideSet.srcSet.attribute} sizes="min(1440px, 100vw)" type="image/avif" />
-      <source srcset={tallSet.srcSet.attribute} sizes="min(100vw, 600px)" type="image/avif" />
+      <source srcset={tallSet.srcSet.attribute} sizes="min(124vw, 600px)" type="image/avif" />
       <img src={wideSet.src} alt="" width="2160" height="1440" loading="lazy" class="object-contain" />
     </picture>
     <canvas aria-hidden="true"></canvas>

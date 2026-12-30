@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createGlass, roundedShape } from './glass';
-import { damp, easeOut, lerp, type CreateAct } from './types';
+import { clamp, damp, easeOut, lerp, type CreateAct } from './types';
 
 const SCREENS = import.meta.glob<string>('../../assets/images/*/screen-session.png', { query: '?url', import: 'default' });
 const W = 0.954, H = 2, REST = { rx: -0.05, ry: 0.27 }, DURATION = 1.9;
@@ -35,12 +35,12 @@ export const createPhone: CreateAct = async (renderer) => {
   scene.add(halo);
 
   const base = new THREE.Vector3();
-  let time = DURATION, px = 0, py = 0;
+  let time = DURATION, px = 0, py = 0, tall = false, turn = 0;
 
   const apply = () => {
     const k = easeOut(time / DURATION);
-    group.rotation.set(REST.rx + py * 0.035 + lerp(0.1, 0, k), REST.ry + px * 0.07 + lerp(0.95, 0, k), 0);
-    group.position.set(base.x, base.y - lerp(0.14, 0, k), base.z);
+    group.rotation.set(REST.rx + py * 0.035 + lerp(0.1, 0, k), REST.ry + px * 0.07 + lerp(0.95, 0, k) - turn * 0.5, 0);
+    group.position.set(base.x, base.y - lerp(0.14, 0, k), base.z + turn * 0.35);
     uniforms.sweep.value.set(lerp(-0.2, 1.3, k), Math.sin(Math.PI * k) * 0.9);
   };
 
@@ -48,6 +48,7 @@ export const createPhone: CreateAct = async (renderer) => {
     scene, camera,
     layout(aspect) {
       const wide = aspect > 1;
+      tall = !wide;
       camera.fov = wide ? 26 : 27;
       camera.lookAt(0, 0, 0);
       base.set(wide ? 0.82 : 0.02, wide ? -0.33 : -0.2, 0.1);
@@ -57,13 +58,16 @@ export const createPhone: CreateAct = async (renderer) => {
       halo.quaternion.copy(camera.quaternion);
       apply();
     },
-    pose() { time = DURATION; px = py = 0; apply(); },
+    pose() { time = DURATION; px = py = turn = 0; apply(); },
     enter() { time = 0; apply(); },
-    update({ dt, pointer }) {
+    update({ dt, scroll, pointer }) {
       time = Math.min(DURATION, time + dt);
       px = damp(px, pointer.x, 3, dt); py = damp(py, pointer.y, 3, dt);
+      // no pointer on a phone: the scroll turns the object instead, and brings it closer
+      const goal = tall ? clamp((scroll - 0.38) / 0.45) : 0;
+      turn = damp(turn, goal, 7, dt);
       apply();
-      return time < DURATION || Math.abs(px - pointer.x) + Math.abs(py - pointer.y) > 0.002;
+      return time < DURATION || Math.abs(turn - goal) > 0.001 || Math.abs(px - pointer.x) + Math.abs(py - pointer.y) > 0.002;
     },
   };
 };
