@@ -21,7 +21,7 @@ const [wideSet, tallSet] = await Promise.all([
     <Logo />
     <div class="flex items-center gap-1 lg:gap-3">
     <Languages lang={t.lang} />
-    <a href={APP_URL} class="edge-lit flex h-11 items-center rounded-[14px] bg-surface px-5 text-sm transition-colors hover:bg-white/10">
+    <a href={APP_URL} class="edge-lit flex h-11 items-center rounded-[14px] bg-surface px-5 text-sm whitespace-nowrap max-[350px]:px-3.5 transition-colors hover:bg-white/10">
       <span class="lg:hidden">{t.webAppShort}</span><span class="hidden lg:inline">{t.webApp}</span>
     </a>
     </div>
