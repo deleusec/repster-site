@@ -14,7 +14,7 @@ const stores = [
     const href = STORES[key], Tag = href ? 'a' : 'span';
     return (
       <li>
-        <Tag href={href ?? undefined} class="flex h-14 items-center gap-2.5 rounded-[18px] bg-fg px-4 text-left text-ground sm:gap-3 sm:px-5">
+        <Tag href={href ?? undefined} class:list={['flex h-14 items-center gap-2.5 rounded-[18px] px-4 text-left sm:gap-3 sm:px-5', href ? 'bg-fg text-ground' : 'bg-fg/10 text-fg/65']}>
           <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d={path} /></svg>
           <span class="text-xs leading-[1.2]">{href ? t.available : t.soon}{' '}<span class="block text-[17px] leading-[1.28] font-semibold tracking-[-0.015em] whitespace-nowrap sm:text-lg">{name}</span></span>
         </Tag>

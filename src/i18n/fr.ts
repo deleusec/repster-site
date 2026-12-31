@@ -44,7 +44,7 @@ export const fr = {
   faq: {
     title: 'Avant de te lancer',
     items: [
-      ['Quand l’app arrive-t-elle sur mon téléphone\u00a0?', 'Les versions iPhone et Android sont en préparation. En attendant, la version web fonctionne déjà dans ton navigateur.'],
+      ['L’app est-elle disponible sur mon téléphone\u00a0?', 'Sur Android, oui\u00a0: elle est sur Google Play. La version iPhone est en préparation. En attendant, la version web fonctionne déjà dans ton navigateur.'],
       ['C’est payant\u00a0?', 'Non, Repster est gratuit.'],
       ['Je débute, je commence par quoi\u00a0?', 'Par le programme de départ, déjà prêt dans l’app. Tu pourras le modifier quand tu voudras.'],
       ['Dans quelles langues\u00a0?', 'Français, anglais, espagnol, allemand et italien.'],

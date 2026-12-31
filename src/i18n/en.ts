@@ -46,7 +46,7 @@ export const en: Copy = {
   faq: {
     title: 'Before you start',
     items: [
-      ['When is the app coming to my phone?', 'The iPhone and Android versions are on their way. In the meantime, the web version already works in your browser.'],
+      ['Is the app available on my phone?', 'On Android, yes: it’s on Google Play. The iPhone version is on its way. In the meantime, the web version already works in your browser.'],
       ['Does it cost anything?', 'No, Repster is free.'],
       ['I’m new to lifting. Where do I start?', 'With the starter program, already waiting in the app. You can change it whenever you like.'],
       ['Which languages does it speak?', 'English, French, Spanish, German and Italian.'],
